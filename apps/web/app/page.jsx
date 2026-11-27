@@ -1,0 +1,1 @@
+export default function Home(){return <><small>SOLANA WALLET PROTECTION</small><h1>Know what you’re signing.</h1><p>Inspect a sample transaction before it reaches your wallet. See which permissions change and why Kavach flags them.</p><a className="action" href="/safe-sign">Open Safe Sign →</a></>}

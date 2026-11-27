@@ -1,0 +1,5 @@
+[programs.localnet]
+kavach = "Fg6PaFpoGXkYsidMpWxTWqkZJ6W2BeZ7FEfcYkgMQhg"
+[provider]
+cluster = "localnet"
+wallet = ".keys/provider.json"
