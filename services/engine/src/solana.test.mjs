@@ -246,3 +246,4 @@ test('parsePhantomBlocklist extracts domains cleanly', () => {
   assert(set.has('bad-site.xyz'));
   assert(set.has('drain.example'));
 });
+

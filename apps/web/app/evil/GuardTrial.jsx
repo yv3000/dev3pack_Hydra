@@ -11,9 +11,9 @@ import {
 } from '@solana/web3.js';
 
 const PROGRAM_ID = new PublicKey(
-  process.env.NEXT_PUBLIC_KAVACH_PROGRAM_ID || 'FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm'
+  (process.env.NEXT_PUBLIC_KAVACH_PROGRAM_ID || 'FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm').trim()
 );
-const RPC_URL = process.env.NEXT_PUBLIC_SOLANA_RPC_URL || 'https://api.devnet.solana.com';
+const RPC_URL = (process.env.NEXT_PUBLIC_SOLANA_RPC_URL || 'https://api.devnet.solana.com').trim();
 const rpc = new Connection(RPC_URL, 'confirmed');
 
 const DEFAULT_VICTIM = '8u7RXR5czBZaoZwRKfj82oo31M5tAUs4CaeUSwtuN1xy';
