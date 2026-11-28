@@ -1,4 +1,6 @@
 import {scanTransaction} from '@kavach/engine/solana';
+import {explainVerdict} from '@kavach/engine/explain';
+
 export const runtime = 'nodejs';
 
 export async function POST(request) {
@@ -22,7 +24,9 @@ export async function POST(request) {
     return Response.json({error: 'Provide a base64-encoded Solana transaction'}, {status: 400});
   }
   try {
-    return Response.json(await scanTransaction(tx, {url, freeReward}));
+    const result = await scanTransaction(tx, {url, freeReward});
+    const explanation = await explainVerdict(result);
+    return Response.json({...result, explanation});
   } catch {
     return Response.json({error: 'Could not decode or simulate this transaction on devnet'}, {status: 422});
   }
