@@ -10,7 +10,8 @@ for (const [id, input, severity] of [
  ['R5',{outflow:'31'},'HIGH'], ['R5',{dailyLimit:'1',outflow:'2'},'HIGH'],
  ['R6',{debitedAccounts:3},'HIGH'], ['R7',{unknownProgram:true},'MEDIUM'],
  ['R8',{reported:true},'CRITICAL'], ['R9',{foreignNonce:true},'HIGH'],
- ['R10',{freeReward:true,outflow:'1'},'HIGH']
+ ['R10',{freeReward:true,outflow:'1'},'HIGH'],
+ ['R11',{lookalike:true},'HIGH']
 ]) test(id+' '+JSON.stringify(input),()=>assert.equal(evaluate({...base,...input}).hits.find(h=>h.id===id)?.severity,severity));
 test('exact threshold',()=>assert.equal(evaluate({...base,outflow:'30'}).level,'NO_MATCH'));
 test('invalid amount',()=>assert.throws(()=>evaluate({...base,balance:'-1'})));

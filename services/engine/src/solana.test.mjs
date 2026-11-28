@@ -8,7 +8,7 @@ import {
   createCloseAccountInstruction,
   AuthorityType
 } from '@solana/spl-token';
-import {scanTransaction, parsePhantomBlocklist} from './solana.mjs';
+import {scanTransaction, parsePhantomBlocklist, detectLookalikeAddress} from './solana.mjs';
 
 function encodeTokenAccount(owner, amount) {
   const buf = Buffer.alloc(165);
@@ -245,5 +245,34 @@ test('parsePhantomBlocklist extracts domains cleanly', () => {
   const set = parsePhantomBlocklist('# comment\n- url: https://bad-site.xyz/claim\n- drain.example\n');
   assert(set.has('bad-site.xyz'));
   assert(set.has('drain.example'));
+});
+
+test('detectLookalikeAddress and R11 flag address poisoning while ignoring exact match', async () => {
+  const signer = Keypair.generate();
+  const s = signer.publicKey.toBase58();
+  const mid = s[6] === 'A' ? 'B' : 'A';
+  const poisonedStr = s.slice(0, 6) + mid + s.slice(7);
+  // Make sure poisonedStr is valid 32-byte base58 or test detectLookalikeAddress directly + valid pubkey pair
+  assert.equal(detectLookalikeAddress([s, poisonedStr], [s]).length, 1);
+  assert.equal(detectLookalikeAddress([s], [s]).length, 0);
+
+  // Build valid keypair-based lookalike test via knownAddresses
+  const ref = Keypair.generate().publicKey.toBase58();
+  const fake = ref.slice(0, 6) + (ref[6] === '1' ? '2' : '1') + ref.slice(7);
+  assert.deepEqual(detectLookalikeAddress([fake], [ref]), [{address: fake, mimics: ref}]);
+
+  // Valid tx with matching 6+6 pubkey found via brute-force? Instead test via real PublicKey bytes:
+  // Construct a valid 32-byte PublicKey or test scanTransaction with a knownAddress sharing 6+6 with recipient:
+  let recipient = Keypair.generate().publicKey;
+  const rStr = recipient.toBase58();
+  const knownMimic = rStr.slice(0, 6) + (rStr[6] === 'X' ? 'Y' : 'X') + rStr.slice(7);
+  const b64 = buildTx(signer, SystemProgram.transfer({fromPubkey: signer.publicKey, toPubkey: recipient, lamports: 100}));
+  const deps = mockDeps({
+    preMap: {[signer.publicKey.toBase58()]: {lamports: 1_000_000_000, owner: SystemProgram.programId, data: Buffer.alloc(0)}},
+    postMap: {[signer.publicKey.toBase58()]: {lamports: 999_999_900, data: ['', 'base64']}}
+  });
+  const res = await scanTransaction(b64, {knownAddresses: [knownMimic]}, deps);
+  assert(res.hits.some((h) => h.id === 'R11'));
+  assert.equal(res.lookalikeMatches.length, 1);
 });
 

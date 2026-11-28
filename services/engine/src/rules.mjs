@@ -22,6 +22,7 @@ export function evaluate(e) {
   if (e.reported) add('R8','CRITICAL','Reported destination or program','Registry mein report hai');
   if (e.foreignNonce) add('R9','HIGH','Another wallet controls the nonce','Nonce doosre wallet ke control mein hai');
   if (e.freeReward && delta > 0n) add('R10','HIGH','Free reward claim includes an outflow','Free reward ke naam par paise jayenge');
+  if (e.lookalike) add('R11','HIGH','Lookalike address detected (possible address poisoning)','Milta-julta nakli address pakda gaya (address poisoning ka khatra)');
   const level = ['CRITICAL','HIGH','MEDIUM'].find(s=>hits.some(h=>h.severity===s)) ?? 'NO_MATCH';
   return {level,hits};
 }

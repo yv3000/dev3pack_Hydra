@@ -238,6 +238,23 @@ function parseTokenAccount(data, ownerFilter) {
   };
 }
 
+export function detectLookalikeAddress(addresses, knownAddresses = []) {
+  const known = [...new Set((knownAddresses || []).filter((a) => typeof a === 'string' && a.length >= 32))];
+  if (known.length === 0) return [];
+  const matches = [];
+  for (const addr of addresses) {
+    if (typeof addr !== 'string' || addr.length < 32) continue;
+    for (const ref of known) {
+      if (addr === ref) continue;
+      if (addr.slice(0, 6) === ref.slice(0, 6) && addr.slice(-6) === ref.slice(-6)) {
+        matches.push({address: addr, mimics: ref});
+        break;
+      }
+    }
+  }
+  return matches;
+}
+
 export async function scanTransaction(base64, options = {}, deps = {}) {
   const conn = deps.connection || getConnection();
   const fetchImpl = deps.fetch || fetch;
@@ -255,6 +272,7 @@ export async function scanTransaction(base64, options = {}, deps = {}) {
       reported: false,
       foreignNonce: false,
       freeReward: Boolean(options?.freeReward),
+      lookalike: false,
       outflow: '0',
       balance: '0',
       dailyLimit: String(process.env.DEFAULT_DAILY_LIMIT_LAMPORTS || '1000000000')
@@ -359,6 +377,10 @@ export async function scanTransaction(base64, options = {}, deps = {}) {
   if (reportedAddresses.length > 0 || blocklistMatch) state.flags.reported = true;
   if (firecrawlFreeReward) state.flags.freeReward = true;
 
+  const knownList = [d.signer, ...(Array.isArray(options?.knownAddresses) ? options.knownAddresses : [])];
+  const lookalikeMatches = detectLookalikeAddress(uniqueAddresses, knownList);
+  if (lookalikeMatches.length > 0) state.flags.lookalike = true;
+
   const result = evaluate(state.flags);
   return {
     ...result,
@@ -367,6 +389,7 @@ export async function scanTransaction(base64, options = {}, deps = {}) {
     balanceLamports: state.flags.balance,
     reportedAddresses,
     blocklistMatch,
+    lookalikeMatches,
     unknownPrograms: [...state.unknownPrograms],
     simulation: {
       slot: sim.context.slot,
