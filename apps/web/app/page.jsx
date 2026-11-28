@@ -6,7 +6,7 @@ export default function Home() {
       <small>SOLANA DEVNET · THREE-LAYER WALLET PROTECTION</small>
       <h1>Stop drainers before signing, on-chain, and in emergencies.</h1>
       <p>
-        Kavach protects Solana wallets across three stages: deterministic pre-sign inspection with plain English &amp;
+        Hydra protects Solana wallets across three stages: deterministic pre-sign inspection with plain English &amp;
         Hindi explanations, atomic on-chain rollback via <code>guard_begin</code>/<code>guard_end</code>, and a
         guardian-locked Safe Vault with one-tap PANIC rescue.
       </p>
@@ -64,14 +64,14 @@ export default function Home() {
       </section>
 
       <section>
-        <h2>Prior Art &amp; How Kavach Differs</h2>
+        <h2>Prior Art &amp; How Hydra Differs</h2>
         <table>
           <thead>
             <tr>
               <th>Capability</th>
               <th>Warn-Only Scanners (Phantom / Blockaid)</th>
               <th>Assertion Guards (Lighthouse / TxShield)</th>
-              <th>Kavach</th>
+              <th>Hydra</th>
             </tr>
           </thead>
           <tbody>

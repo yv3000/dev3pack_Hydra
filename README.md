@@ -1,6 +1,6 @@
-# Kavach
+# Hydra
 
-Kavach is a three-layer wallet protection platform for Solana that helps everyday users avoid transaction drainers before signing, enforces spending and authority limits on-chain during execution, and provides one-tap emergency rescue to a guardian-protected Safe Vault.
+Hydra is a three-layer wallet protection platform for Solana that helps everyday users avoid transaction drainers before signing, enforces spending and authority limits on-chain during execution, and provides one-tap emergency rescue to a guardian-protected Safe Vault.
 
 Built during Dev3pack Global Hackathon (27–29 Nov 2026) by Team Minus Zero (Mumbai).
 
@@ -41,11 +41,11 @@ Unsigned Tx ─▶ [1. Pre-Sign Rules (R1–R11) + Bilingual AI Explainer]
 3. **Guardian Safe Vault + PANIC (`emergency_sweep` & `/vault`)**:
    - `init_shield` pairs the user's wallet with a separate guardian wallet and a PDA Safe Vault (`["vault", owner]`). Calling `emergency_sweep` moves remaining SOL (minus rent reserve) into the vault and freezes the shield. Pending withdrawals require either guardian approval (`guardian_approve`) or an elapsed timelock while unfrozen.
 
-## Prior art & how Kavach differs
+## Prior art & how Hydra differs
 
 - **Pre-sign scanners (e.g., Phantom Blowfish / Blockaid)** warn users in the wallet UI before signing, but cannot roll back a transaction once signed or recover funds afterward.
 - **On-chain assertion guards (e.g., Lighthouse / TxShield)** enforce post-instruction balance assertions on-chain, without pairing them with a bilingual pre-sign rule explainer or a guardian-locked recovery vault.
-- **Kavach** combines deterministic pre-sign rules + bilingual English/Hindi explanation, on-chain boundary guard rollback (`KavachGuardTripped`), and a guardian-protected vault with one-tap PANIC emergency sweep.
+- **Hydra** combines deterministic pre-sign rules + bilingual English/Hindi explanation, on-chain boundary guard rollback (`KavachGuardTripped`), and a guardian-protected vault with one-tap PANIC emergency sweep.
 
 ## Run locally
 

@@ -9,8 +9,8 @@ const RULES = [
   ['R4', 'HIGH', 'Account closed with rent redirected to another wallet', 'Rent doosre wallet ko milega'],
   ['R5', 'HIGH', 'Outgoing SOL exceeds 30% of balance or daily limit', 'Badi rakam bahar jayegi'],
   ['R6', 'HIGH', 'Three or more token accounts debited in one transaction', 'Kai token accounts se paise jayenge'],
-  ['R7', 'MEDIUM', 'Unrecognized program outside Kavach allowlist', 'Anjaan program'],
-  ['R8', 'CRITICAL', 'Address matched in Kavach Registry or Phantom blocklist', 'Registry mein report hai'],
+  ['R7', 'MEDIUM', 'Unrecognized program outside Hydra allowlist', 'Anjaan program'],
+  ['R8', 'CRITICAL', 'Address matched in Hydra Registry or Phantom blocklist', 'Registry mein report hai'],
   ['R9', 'HIGH', 'Foreign durable nonce authority controls transaction', 'Nonce doosre wallet ke control mein hai'],
   ['R10', 'HIGH', 'Free reward / airdrop lure combined with asset outflow', 'Free reward ke naam par paise jayenge'],
   ['R11', 'HIGH', 'Lookalike address sharing first 6 & last 6 chars (poisoning)', 'Milta-julta nakli address pakda gaya']

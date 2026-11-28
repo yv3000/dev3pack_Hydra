@@ -10,8 +10,8 @@ export function fallbackExplanation(result) {
   }
   if (hits.length === 0) {
     return {
-      en: 'No Kavach risk rules matched this transaction. Still verify the recipient and amount before signing.',
-      hi: 'Is transaction mein koi Kavach risk rule match nahi hua. Sign karne se pehle address aur rakam zaroor check karein.',
+      en: 'No Hydra risk rules matched this transaction. Still verify the recipient and amount before signing.',
+      hi: 'Is transaction mein koi Hydra risk rule match nahi hua. Sign karne se pehle address aur rakam zaroor check karein.',
       source: 'fallback'
     };
   }

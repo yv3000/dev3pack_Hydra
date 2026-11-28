@@ -6,7 +6,7 @@ const sans = Inter({subsets: ['latin'], variable: '--font-sans', weight: ['400',
 const mono = JetBrains_Mono({subsets: ['latin'], variable: '--font-mono', weight: ['400', '500']});
 
 export const metadata = {
-  title: 'Kavach · Three-Layer Solana Wallet Protection',
+  title: 'Hydra · Three-Layer Solana Wallet Protection',
   description:
     'Deterministic pre-sign rules with Hindi/English explanation, on-chain guard rollback, and PANIC vault recovery on Solana.'
 };
@@ -27,7 +27,7 @@ export default function Layout({children}) {
                 />
                 <path d="M9 12.2L11 14.2L15.2 9.8" stroke="#caf5ab" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <span>Kavach</span>
+              <span>Hydra</span>
             </a>
             <nav>
               <a href="/evil">3-Layer Demo</a>
@@ -40,7 +40,7 @@ export default function Layout({children}) {
         </header>
         <main>{children}</main>
         <footer>
-          <small>KAVACH · TEAM MINUS ZERO · SOLANA DEVNET PROTECTION</small>
+          <small>HYDRA · TEAM MINUS ZERO · SOLANA DEVNET PROTECTION</small>
         </footer>
       </body>
     </html>

@@ -122,7 +122,7 @@ export default function GuardTrial() {
         headers: {'content-type': 'application/json'},
         body: JSON.stringify({
           address: DEMO_ATTACKER_PROGRAM.toBase58(),
-          reason: 'Malicious Claim 500 KAV wallet assign + drain demo'
+          reason: 'Malicious Claim 500 HYD wallet assign + drain demo'
         })
       });
       const data = await res.json();
@@ -281,7 +281,7 @@ export default function GuardTrial() {
           {vaultBalance !== null && ` · Balance: ${(vaultBalance / LAMPORTS_PER_SOL).toFixed(4)} SOL`}
         </p>
         <p className="mono">
-          Kavach Program:{' '}
+          Hydra Program:{' '}
           <a href={EXPLORER('address', PROGRAM_ID.toBase58())} target="_blank" rel="noreferrer">
             {PROGRAM_ID.toBase58()}
           </a>

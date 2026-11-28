@@ -32,7 +32,7 @@ export default function SafeSign() {
                 setReceipt(null);
               }}
             >
-              <option value="airdrop">Claim 500 KAV (Drainer)</option>
+              <option value="airdrop">Claim 500 HYD (Drainer)</option>
               <option value="payment">Small payment (Safe)</option>
             </select>
           </label>
