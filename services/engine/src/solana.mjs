@@ -178,10 +178,16 @@ async function checkPhantomBlocklist(url, fetchImpl = fetch) {
   }
 }
 
+const localReported = new Set();
+export function markReportedAddress(address) {
+  if (address) localReported.add(address);
+}
+
 async function checkSupabaseReports(addresses, fetchImpl = fetch) {
+  const localHits = addresses.filter((a) => localReported.has(a));
   const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!supabaseUrl || !serviceKey || addresses.length === 0) return [];
+  if (!supabaseUrl || !serviceKey || addresses.length === 0) return localHits;
   try {
     const filter = addresses.map((a) => encodeURIComponent(a)).join(',');
     const res = await fetchImpl(`${supabaseUrl.replace(/\/$/, '')}/rest/v1/reports?select=address&address=in.(${filter})`, {
@@ -191,11 +197,12 @@ async function checkSupabaseReports(addresses, fetchImpl = fetch) {
       },
       signal: AbortSignal.timeout(3000)
     });
-    if (!res.ok) return [];
+    if (!res.ok) return localHits;
     const rows = await res.json();
-    return Array.isArray(rows) ? rows.map((r) => r.address).filter(Boolean) : [];
+    const dbHits = Array.isArray(rows) ? rows.map((r) => r.address).filter(Boolean) : [];
+    return [...new Set([...localHits, ...dbHits])];
   } catch {
-    return [];
+    return localHits;
   }
 }
 
