@@ -4,7 +4,7 @@ use anchor_lang::Discriminator;
 use anchor_lang::solana_program::program_pack::Pack;
 use spl_token::state::Account as TokenState;
 
-declare_id!("Fg6PaFpoGXkYsidMpWxTWqkZJ6W2BeZ7FEfcYkgMQhg");
+declare_id!("FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm");
 
 #[program]
 pub mod kavach {

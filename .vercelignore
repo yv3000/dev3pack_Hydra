@@ -1,0 +1,10 @@
+.keys
+.anchor
+target
+.agents
+.git
+.env*
+**/.env*
+**/node_modules
+**/.next
+**/*PROMPT*

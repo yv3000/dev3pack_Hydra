@@ -1,1 +1,1 @@
-{"name":"@kavach/engine","private":true,"type":"module","exports":"./src/rules.mjs"}
+{"name":"@kavach/engine","private":true,"type":"module","exports":{"./rules":"./src/rules.mjs","./solana":"./src/solana.mjs"},"dependencies":{"@solana/web3.js":"^1.98.4","@solana/spl-token":"^0.4.14"}}

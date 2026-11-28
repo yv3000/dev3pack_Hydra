@@ -5,3 +5,6 @@ target/
 .anchor/
 node_modules/
 .next/
+CODEX_*.md
+.vercel
+apps/web/AGENTS.md

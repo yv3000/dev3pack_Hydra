@@ -22,7 +22,9 @@ The engine applies ten deterministic rules to normalized evidence. The interacti
 
 The Rust source includes shield initialization, paired transaction guard instructions, SPL Token account snapshots, SOL rescue to an owner-derived vault, withdrawal requests, cancellation, timelock and guardian approval. The instructions sysvar binds the first guard instruction to a final guard instruction for the same signer. Only accounts supplied to the guard are inspected. Transactions signed elsewhere require a separate monitoring and rescue service.
 
-The Anchor program is unverified. The source program address is a development placeholder. No verified deployment or hackathon submission links are available. Wallet signing, automated rescue, token vault transfers, registry reporting and hosted integrations are pending. The SQL migration defines the initial storage schema with RLS.
+The Anchor program is deployed on Solana devnet:
+- Program ID: `FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm`
+- Explorer: https://explorer.solana.com/address/FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm?cluster=devnet
 
 ## Verification
 
