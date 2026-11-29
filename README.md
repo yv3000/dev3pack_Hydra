@@ -6,11 +6,11 @@ Built during Dev3pack Global Hackathon (27–29 Nov 2026) by Team Minus Zero (Mu
 
 ## Links
 
-- **Live Web App**: https://dev3pack-kavach.vercel.app
-  - **3-Layer Devnet Demo**: https://dev3pack-kavach.vercel.app/evil
-  - **Safe Sign Inspector (5 Tx Presets + Raw Base64)**: https://dev3pack-kavach.vercel.app/safe-sign
-  - **Guardian & Safe Vault Console**: https://dev3pack-kavach.vercel.app/vault
-  - **Threat Registry & R1–R11 Rulebook**: https://dev3pack-kavach.vercel.app/registry
+- **Live Web App**: https://dev3pack-hydra.vercel.app
+  - **3-Layer Devnet Demo**: https://dev3pack-hydra.vercel.app/evil
+  - **Safe Sign Inspector (5 Tx Presets + Raw Base64)**: https://dev3pack-hydra.vercel.app/safe-sign
+  - **Guardian & Safe Vault Console**: https://dev3pack-hydra.vercel.app/vault
+  - **Threat Registry & R1–R11 Rulebook**: https://dev3pack-hydra.vercel.app/registry
 - **Solana Devnet Program ID**: `FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm`
 - **Devnet Explorer**: https://explorer.solana.com/address/FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm?cluster=devnet
 
