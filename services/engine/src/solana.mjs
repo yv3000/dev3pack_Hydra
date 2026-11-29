@@ -331,33 +331,33 @@ export async function scanTransaction(base64, options = {}, deps = {}) {
     accounts: {encoding: 'base64', addresses: uniqueAddresses}
   };
   const sim = await conn.simulateTransaction(d.tx, simConfig);
-  if (sim.value.err) {
-    return {
-      level: 'SIMULATION_FAILED',
-      hits: [],
-      signer: d.signer,
-      simulationError: sim.value.err,
-      logs: sim.value.logs ?? []
-    };
-  }
-
   const simAccounts = sim.value.accounts || [];
-  if (simAccounts[0] && typeof simAccounts[0].lamports === 'number') {
+  if (!sim.value.err && simAccounts[0] && typeof simAccounts[0].lamports === 'number') {
     const postSignerLamports = BigInt(simAccounts[0].lamports);
     const outflow = preSignerLamports > postSignerLamports ? preSignerLamports - postSignerLamports : 0n;
     state.flags.outflow = outflow.toString();
+  } else {
+    let declaredOutflow = 0n;
+    for (const ix of d.instructions) {
+      if (ix.program.equals(SystemProgram.programId) && ix.data.length >= 12 && ix.data.readUInt32LE(0) === 2 && ix.keys[0]?.equals(signer)) {
+        declaredOutflow += ix.data.readBigUInt64LE(4);
+      }
+    }
+    state.flags.outflow = declaredOutflow.toString();
   }
 
   let debited = 0;
-  uniqueAddresses.forEach((addr, idx) => {
-    if (!signerTokenAccounts.has(addr)) return;
-    const rawData = simAccounts[idx]?.data?.[0];
-    if (!rawData) return;
-    const parsed = parseTokenAccount(Buffer.from(rawData, 'base64'), signer);
-    if (!parsed) return;
-    const preAmount = preTokenAmounts.get(addr) ?? 0n;
-    if (parsed.amount < preAmount) debited++;
-  });
+  if (!sim.value.err) {
+    uniqueAddresses.forEach((addr, idx) => {
+      if (!signerTokenAccounts.has(addr)) return;
+      const rawData = simAccounts[idx]?.data?.[0];
+      if (!rawData) return;
+      const parsed = parseTokenAccount(Buffer.from(rawData, 'base64'), signer);
+      if (!parsed) return;
+      const preAmount = preTokenAmounts.get(addr) ?? 0n;
+      if (parsed.amount < preAmount) debited++;
+    });
+  }
   state.flags.debitedAccounts = debited;
 
   const innerGroups = sim.value.innerInstructions || [];
@@ -387,8 +387,19 @@ export async function scanTransaction(base64, options = {}, deps = {}) {
   if (lookalikeMatches.length > 0) state.flags.lookalike = true;
 
   const result = evaluate(state.flags);
+  if (sim.value.err && result.hits.length === 0) {
+    return {
+      level: 'SIMULATION_FAILED',
+      hits: [],
+      signer: d.signer,
+      simulationError: sim.value.err,
+      logs: sim.value.logs ?? []
+    };
+  }
   return {
     ...result,
+    simulationFailed: Boolean(sim.value.err),
+    simulationError: sim.value.err || null,
     signer: d.signer,
     outflowLamports: state.flags.outflow,
     balanceLamports: state.flags.balance,

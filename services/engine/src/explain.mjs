@@ -15,11 +15,11 @@ export function fallbackExplanation(result) {
       source: 'fallback'
     };
   }
-  const enList = hits.map((h) => `${h.id} (${h.message_en})`).join('; ');
-  const hiList = hits.map((h) => `${h.id} (${h.message_hi})`).join('; ');
+  const enList = hits.map((h) => `${h.id} — ${h.message_en}`).join('; ');
+  const hiList = hits.map((h) => `${h.id} — ${h.message_hi}`).join('; ');
   return {
-    en: `Risk level ${level}: ${enList}. Do not sign unless you explicitly trust this action.`,
-    hi: `Khatra ${level}: ${hiList}. Jab tak aapko poora bharosa na ho, sign mat karein.`,
+    en: `Blocked (${level}): ${enList}. Reject this request to keep your wallet safe.`,
+    hi: `Blocked (${level}): ${hiList}. Apna wallet safe rakhne ke liye isse reject karein.`,
     source: 'fallback'
   };
 }

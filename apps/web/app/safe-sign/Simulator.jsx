@@ -192,8 +192,7 @@ export default function Simulator() {
                       {hi ? 'Switch explanation to English' : 'Hindi mein samjhein'}
                     </button>
                     <p>
-                      <strong>{hi ? 'Hindi:' : 'English:'}</strong> {hi ? result.explanation.hi : result.explanation.en}{' '}
-                      <small>({result.explanation.source})</small>
+                      <strong>{hi ? 'Hindi:' : 'English:'}</strong> {hi ? result.explanation.hi : result.explanation.en}
                     </p>
                   </div>
                 )}

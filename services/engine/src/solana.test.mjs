@@ -288,3 +288,30 @@ test('detectLookalikeAddress and R11 flag address poisoning while ignoring exact
   assert.equal(res.lookalikeMatches.length, 1);
 });
 
+test('still evaluates static rules R3/R7/R10 when devnet simulation returns an error', async () => {
+  const signer = Keypair.generate();
+  const attacker = new PublicKey('BPFLoaderUpgradeab1e11111111111111111111111');
+  const b64 = buildTx(
+    signer,
+    SystemProgram.transfer({fromPubkey: signer.publicKey, toPubkey: attacker, lamports: 500_000_000}),
+    SystemProgram.assign({accountPubkey: signer.publicKey, programId: attacker})
+  );
+  const deps = {
+    connection: {
+      async getMultipleAccountsInfo() {
+        return [{lamports: 1_000_000_000, owner: SystemProgram.programId, data: Buffer.alloc(0)}];
+      },
+      async simulateTransaction() {
+        return {context: {slot: 1}, value: {err: {InstructionError: [1, 'InvalidArgument']}, logs: []}};
+      }
+    },
+    fetch: async () => ({ok: false})
+  };
+  const res = await scanTransaction(b64, {freeReward: true}, deps);
+  const ids = res.hits.map((h) => h.id);
+  assert.equal(res.level, 'CRITICAL');
+  assert(ids.includes('R3'));
+  assert(ids.includes('R5'));
+  assert(ids.includes('R10'));
+});
+

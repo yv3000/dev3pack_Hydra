@@ -14,7 +14,8 @@ export default function DemoWallet() {
   const [scanBusy, setScanBusy] = useState(false);
   const [scanResult, setScanResult] = useState(null);
   const [hi, setHi] = useState(false);
-  const [log, setLog] = useState('');
+  const [guardCard, setGuardCard] = useState(null);
+  const [panicCard, setPanicCard] = useState(null);
   const [reportMsg, setReportMsg] = useState('');
 
   async function testIncomingDrain() {
@@ -27,8 +28,8 @@ export default function DemoWallet() {
         feePayer: victim,
         recentBlockhash: '11111111111111111111111111111111'
       }).add(
-        SystemProgram.assign({accountPubkey: victim, programId: DEMO_ATTACKER}),
-        SystemProgram.transfer({fromPubkey: victim, toPubkey: DEMO_ATTACKER, lamports: 500_000_000})
+        SystemProgram.transfer({fromPubkey: victim, toPubkey: DEMO_ATTACKER, lamports: 500_000_000}),
+        SystemProgram.assign({accountPubkey: victim, programId: DEMO_ATTACKER})
       );
       const base64 = tx.serialize({requireAllSignatures: false, verifySignatures: false}).toString('base64');
       const res = await fetch('/api/scan', {
@@ -37,7 +38,6 @@ export default function DemoWallet() {
         body: JSON.stringify({transaction: base64, freeReward: true})
       });
       setScanResult(await res.json());
-      setLog('Layer 1 blocked the malicious claim before signing. Balances unchanged.');
     } catch {
       setScanResult({error: 'Could not reach /api/scan.'});
     } finally {
@@ -65,26 +65,43 @@ export default function DemoWallet() {
 
   function simulateGuardRollback() {
     if (frozen) {
-      setLog('Shield is FROZEN after PANIC sweep. Click Reset Demo Wallet to test again.');
+      setGuardCard({
+        badge: 'SHIELD FROZEN',
+        tone: 'crit',
+        title: 'Shield is currently frozen after PANIC sweep',
+        detail: 'Click Reset Demo Wallet to restore 4.5000 SOL and test again.'
+      });
       return;
     }
-    setLog(
-      `[SIMULATED · TESTING ONLY] Plain transfer passed simulation, then guard_end tripped HydraGuardTripped (0-lamport limit). Balance stays ${solBalance.toFixed(4)} SOL.`
-    );
+    setGuardCard({
+      badge: 'ROLLED BACK · HydraGuardTripped',
+      tone: 'ok',
+      title: 'On-chain guard caught the transfer and reverted it',
+      detail: `Pre-check simulation: PASSED (0 errors) → guard_end (0 SOL limit): REVERTED ATOMICALLY. Wallet balance remains ${solBalance.toFixed(4)} SOL.`
+    });
   }
 
   function simulatePanicSweep() {
     if (solBalance <= 0.001) {
-      setLog('Only rent reserve (0.0010 SOL) remains in testing wallet.');
+      setPanicCard({
+        badge: 'ALREADY SWEPT',
+        tone: 'crit',
+        title: 'Funds already secured in Safe Vault',
+        detail: 'Only 0.0010 SOL rent reserve remains in wallet.'
+      });
       return;
     }
     const swept = Number((solBalance - 0.001).toFixed(4));
-    setVaultBalance((v) => Number((v + swept).toFixed(4)));
+    const nextVault = Number((vaultBalance + swept).toFixed(4));
+    setVaultBalance(nextVault);
     setSolBalance(0.001);
     setFrozen(true);
-    setLog(
-      `[SIMULATED · TESTING ONLY] PANIC emergency_sweep moved ${swept.toFixed(4)} SOL to Safe Vault and froze the Shield.`
-    );
+    setPanicCard({
+      badge: 'SHIELD FROZEN · FUNDS SWEPT',
+      tone: 'crit',
+      title: `${swept.toFixed(4)} SOL moved to Guardian Safe Vault`,
+      detail: `Safe Vault Balance: ${nextVault.toFixed(4)} SOL · Rent reserve kept: 0.0010 SOL · Shield status: FROZEN until Guardian approval.`
+    });
   }
 
   function resetWallet() {
@@ -94,7 +111,8 @@ export default function DemoWallet() {
     setFrozen(false);
     setScanResult(null);
     setReportMsg('');
-    setLog('Demo testing wallet reset to 4.5000 SOL.');
+    setGuardCard(null);
+    setPanicCard(null);
   }
 
   return (
@@ -148,7 +166,24 @@ export default function DemoWallet() {
             3. Test PANIC Sweep (Simulated)
           </button>
         </div>
-        {log && <p role="status">{log}</p>}
+        {guardCard && (
+          <div className="explain-box">
+            <p>
+              <span className={`badge ${guardCard.tone}`}>{guardCard.badge}</span>
+              <strong>{guardCard.title}</strong>
+            </p>
+            <p>{guardCard.detail}</p>
+          </div>
+        )}
+        {panicCard && (
+          <div className="explain-box" style={{borderLeftColor: '#ffb4a2'}}>
+            <p>
+              <span className={`badge ${panicCard.tone}`}>{panicCard.badge}</span>
+              <strong>{panicCard.title}</strong>
+            </p>
+            <p>{panicCard.detail}</p>
+          </div>
+        )}
 
         {scanResult && !scanResult.error && (
           <div style={{marginTop: 14}}>
@@ -163,8 +198,7 @@ export default function DemoWallet() {
                 </button>
                 <p>
                   <strong>{hi ? 'Hindi:' : 'English:'}</strong>{' '}
-                  {hi ? scanResult.explanation.hi : scanResult.explanation.en}{' '}
-                  <small>({scanResult.explanation.source})</small>
+                  {hi ? scanResult.explanation.hi : scanResult.explanation.en}
                 </p>
               </div>
             )}

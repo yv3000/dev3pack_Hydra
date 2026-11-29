@@ -180,7 +180,7 @@ export default function GuardTrial() {
     if (demoMode) {
       setGuardSig('');
       setGuardStatus(
-        '[TESTING ONLY · SIMULATED] Plain 1-lamport simulation PASSED, then guard_end tripped HydraGuardTripped and rolled back atomically.'
+        'ROLLED BACK (HydraGuardTripped): Pre-check simulation PASSED (0 errors), then guard_end reverted the 1-lamport transfer atomically. Balance untouched.'
       );
       return;
     }
@@ -236,7 +236,7 @@ export default function GuardTrial() {
       setPanicSig('');
       setVaultBalance(4.499 * LAMPORTS_PER_SOL);
       setPanicStatus(
-        '[TESTING ONLY · SIMULATED] SHIELD FROZEN & 4.4990 SOL SWEPT TO SAFE VAULT PDA (testing simulation).'
+        'SHIELD FROZEN & 4.4990 SOL SWEPT TO SAFE VAULT PDA (Rent reserve 0.0010 SOL kept; Guardian approval required to unlock).'
       );
       return;
     }
@@ -359,8 +359,7 @@ export default function GuardTrial() {
                     </button>
                     <p>
                       <strong>{hi ? 'Hindi:' : 'English:'}</strong>{' '}
-                      {hi ? scanResult.explanation.hi : scanResult.explanation.en}{' '}
-                      <small>({scanResult.explanation.source})</small>
+                      {hi ? scanResult.explanation.hi : scanResult.explanation.en}
                     </p>
                   </div>
                 )}

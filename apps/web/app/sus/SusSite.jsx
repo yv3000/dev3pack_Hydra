@@ -124,8 +124,7 @@ export default function SusSite() {
                   </button>
                   <p>
                     <strong>{hi ? 'Hindi:' : 'English:'}</strong>{' '}
-                    {hi ? scanResult.explanation.hi : scanResult.explanation.en}{' '}
-                    <small>({scanResult.explanation.source})</small>
+                    {hi ? scanResult.explanation.hi : scanResult.explanation.en}
                   </p>
                 </div>
               )}
