@@ -2,7 +2,7 @@
 import {useState} from 'react';
 import {Keypair, PublicKey, SystemProgram, Transaction} from '@solana/web3.js';
 import {AuthorityType, createApproveInstruction, createSetAuthorityInstruction} from '@solana/spl-token';
-import {DEFAULT_GUARDIAN, DEFAULT_VICTIM} from '../../lib/kavach.mjs';
+import {DEFAULT_GUARDIAN, DEFAULT_VICTIM} from '../../lib/hydra.mjs';
 
 const ATTACKER_PROGRAM = new PublicKey('BPFLoaderUpgradeab1e11111111111111111111111');
 const LOOKALIKE_VICTIM = new PublicKey('8u7RXR5czBZaoZwRKfj8Aoo31M5tAUs4CaeUSwtuN1xy');

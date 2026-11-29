@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 provider=.keys/provider.json
 rpc=https://api.devnet.solana.com
 test -s "$provider" || { echo "Missing deploy wallet" >&2; exit 1; }
-program=$(solana-keygen pubkey target/deploy/kavach-keypair.json)
+program=$(solana-keygen pubkey target/deploy/hydra-keypair.json)
 anchor build
 anchor test --skip-build --provider.cluster localnet
 anchor deploy --provider.cluster devnet --provider.wallet "$provider"
@@ -13,9 +13,9 @@ python3 - "$program" <<'PY'
 import pathlib, sys
 program = sys.argv[1]
 for filename, names in [
-    ('.env', ['KAVACH_PROGRAM_ID', 'NEXT_PUBLIC_KAVACH_PROGRAM_ID']),
-    ('apps/web/.env.local', ['NEXT_PUBLIC_KAVACH_PROGRAM_ID']),
-    ('services/engine/.env', ['KAVACH_PROGRAM_ID']),
+    ('.env', ['HYDRA_PROGRAM_ID', 'NEXT_PUBLIC_HYDRA_PROGRAM_ID']),
+    ('apps/web/.env.local', ['NEXT_PUBLIC_HYDRA_PROGRAM_ID']),
+    ('services/engine/.env', ['HYDRA_PROGRAM_ID']),
 ]:
     path = pathlib.Path(filename)
     lines = path.read_text().splitlines() if path.exists() else []

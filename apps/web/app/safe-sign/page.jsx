@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {evaluate} from '@kavach/engine/rules';
+import {evaluate} from '@hydra/engine/rules';
 import {runDummy} from './dummy.mjs';
 import Simulator from './Simulator';
 

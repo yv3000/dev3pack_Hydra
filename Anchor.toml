@@ -5,10 +5,10 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-kavach = "FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm"
+hydra = "FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm"
 
 [programs.devnet]
-kavach = "FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm"
+hydra = "FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm"
 
 [registry]
 url = "https://api.apr.dev"
@@ -18,7 +18,7 @@ cluster = "devnet"
 wallet = ".keys/provider.json"
 
 [scripts]
-test = "node.exe --test tests/kavach.ts"
+test = "node.exe --test tests/hydra.ts"
 
 [test]
 startup_wait = 30000

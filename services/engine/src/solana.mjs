@@ -2,7 +2,12 @@ import {Connection, Transaction, VersionedTransaction, PublicKey, SystemProgram}
 import {TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID} from '@solana/spl-token';
 import {evaluate} from './rules.mjs';
 
-const KAVACH_PROGRAM_ID = process.env.KAVACH_PROGRAM_ID || process.env.NEXT_PUBLIC_KAVACH_PROGRAM_ID || 'FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm';
+const HYDRA_PROGRAM_ID =
+  process.env.HYDRA_PROGRAM_ID ||
+  process.env.NEXT_PUBLIC_HYDRA_PROGRAM_ID ||
+  process.env.KAVACH_PROGRAM_ID ||
+  process.env.NEXT_PUBLIC_KAVACH_PROGRAM_ID ||
+  'FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm';
 const KNOWN_PROGRAMS = new Set([
   SystemProgram.programId.toBase58(),
   'ComputeBudget111111111111111111111111111111',
@@ -11,7 +16,7 @@ const KNOWN_PROGRAMS = new Set([
   'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL',
   'MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr',
   'Memo1UhkJRfHyvLMcVucJwxXeuD728EqVDDwQDxFMNo',
-  KAVACH_PROGRAM_ID
+  HYDRA_PROGRAM_ID
 ]);
 
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';

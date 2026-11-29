@@ -1,7 +1,7 @@
 import {Connection, PublicKey, SystemProgram, SYSVAR_INSTRUCTIONS_PUBKEY, TransactionInstruction} from '@solana/web3.js';
 
 export const PROGRAM_ID = new PublicKey(
-  (process.env.NEXT_PUBLIC_KAVACH_PROGRAM_ID || 'FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm').trim()
+  (process.env.NEXT_PUBLIC_HYDRA_PROGRAM_ID || process.env.NEXT_PUBLIC_KAVACH_PROGRAM_ID || 'FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm').trim()
 );
 export const RPC_URL = (process.env.NEXT_PUBLIC_SOLANA_RPC_URL || 'https://api.devnet.solana.com').trim();
 export const DEFAULT_VICTIM = '8u7RXR5czBZaoZwRKfj82oo31M5tAUs4CaeUSwtuN1xy';

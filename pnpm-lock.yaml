@@ -10,7 +10,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@kavach/engine':
+      '@hydra/engine':
         specifier: workspace:*
         version: link:../../services/engine
       '@solana/spl-token':

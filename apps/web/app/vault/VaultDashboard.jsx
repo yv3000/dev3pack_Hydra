@@ -19,7 +19,7 @@ import {
   pendingPda,
   shieldPda,
   vaultPda
-} from '../../lib/kavach.mjs';
+} from '../../lib/hydra.mjs';
 
 const rpc = getRpcConnection();
 

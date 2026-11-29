@@ -1,4 +1,4 @@
-import {evaluate} from '@kavach/engine/rules';
+import {evaluate} from '@hydra/engine/rules';
 export function runDummy(evidence) {
   const verdict = evaluate(evidence);
   const blocked = verdict.level !== 'NO_MATCH';

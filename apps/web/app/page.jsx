@@ -1,4 +1,4 @@
-import {PROGRAM_ID, explorerUrl} from '../lib/kavach.mjs';
+import {PROGRAM_ID, explorerUrl} from '../lib/hydra.mjs';
 
 export default function Home() {
   return (
@@ -49,7 +49,7 @@ export default function Home() {
             <p>
               Anchor program binds <code>guard_begin</code> and <code>guard_end</code> via the{' '}
               <code>instructions</code> sysvar. Even if a tx passes simulation, violating outflow or authority limits
-              trips <code>KavachGuardTripped</code> and rolls it back.
+              trips <code>HydraGuardTripped</code> and rolls it back.
             </p>
           </div>
           <div className="card">

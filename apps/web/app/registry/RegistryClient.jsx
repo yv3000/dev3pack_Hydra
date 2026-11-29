@@ -1,6 +1,6 @@
 'use client';
 import {useEffect, useState} from 'react';
-import {explorerUrl} from '../../lib/kavach.mjs';
+import {explorerUrl} from '../../lib/hydra.mjs';
 
 const RULES = [
   ['R1', 'CRITICAL', 'Token account authority changes (SetAuthority)', 'Token account ka control badlega'],

@@ -10,7 +10,9 @@ const { Connection, Keypair, PublicKey, SystemProgram, Transaction, TransactionI
   SYSVAR_INSTRUCTIONS_PUBKEY, sendAndConfirmTransaction } = requireEngine('@solana/web3.js');
 const spl = requireEngine('@solana/spl-token');
 const rpc = new Connection('http://127.0.0.1:8899', 'confirmed');
-const program = new PublicKey(JSON.parse(readFileSync(new URL('../target/idl/kavach.json', import.meta.url), 'utf8')).address);
+let programId = 'FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm';
+try { programId = JSON.parse(readFileSync(new URL('../target/idl/hydra.json', import.meta.url), 'utf8')).address; } catch {}
+const program = new PublicKey(programId);
 const owner = Keypair.generate();
 const guardianKeypair = Keypair.generate();
 const guardian = guardianKeypair.publicKey;
@@ -61,7 +63,7 @@ test('bounded transfer succeeds', async () => {
 });
 async function expectRollback(ix) {
   const before = await spl.getAccount(rpc, source.address);
-  await assert.rejects(send(guard('guard_begin'), ix, guard('guard_end')), /KavachGuardTripped/);
+  await assert.rejects(send(guard('guard_begin'), ix, guard('guard_end')), /HydraGuardTripped|KavachGuardTripped/);
   assert.deepEqual(await spl.getAccount(rpc, source.address), before);
 }
 test('transfer exceeding zero allowance rolls back', async () => {

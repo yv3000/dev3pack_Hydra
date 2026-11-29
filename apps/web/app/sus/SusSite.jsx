@@ -1,7 +1,7 @@
 'use client';
 import {useEffect, useState} from 'react';
 import {PublicKey, SystemProgram, Transaction} from '@solana/web3.js';
-import {DEFAULT_VICTIM} from '../../lib/kavach.mjs';
+import {DEFAULT_VICTIM} from '../../lib/hydra.mjs';
 
 const SUS_DRAINER_PROGRAM = new PublicKey('BPFLoaderUpgradeab1e11111111111111111111111');
 

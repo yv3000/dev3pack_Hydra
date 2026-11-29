@@ -11,7 +11,7 @@ import {
 } from '@solana/web3.js';
 
 const PROGRAM_ID = new PublicKey(
-  (process.env.NEXT_PUBLIC_KAVACH_PROGRAM_ID || 'FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm').trim()
+  (process.env.NEXT_PUBLIC_HYDRA_PROGRAM_ID || process.env.NEXT_PUBLIC_KAVACH_PROGRAM_ID || 'FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm').trim()
 );
 const RPC_URL = (process.env.NEXT_PUBLIC_SOLANA_RPC_URL || 'https://api.devnet.solana.com').trim();
 const rpc = new Connection(RPC_URL, 'confirmed');
@@ -180,7 +180,7 @@ export default function GuardTrial() {
     if (demoMode) {
       setGuardSig('');
       setGuardStatus(
-        '[TESTING ONLY · SIMULATED] Plain 1-lamport simulation PASSED, then guard_end tripped KavachGuardTripped and rolled back atomically.'
+        '[TESTING ONLY · SIMULATED] Plain 1-lamport simulation PASSED, then guard_end tripped HydraGuardTripped and rolled back atomically.'
       );
       return;
     }
@@ -214,10 +214,12 @@ export default function GuardTrial() {
         setGuardStatus('Unexpected: guard allowed the transfer.');
       } else {
         const details = await rpc.getTransaction(signature, {commitment: 'confirmed', maxSupportedTransactionVersion: 0});
-        const tripped = details?.meta?.logMessages?.some((s) => s.includes('KavachGuardTripped'));
+        const tripped = details?.meta?.logMessages?.some(
+          (s) => s.includes('HydraGuardTripped') || s.includes('KavachGuardTripped')
+        );
         setGuardStatus(
           tripped
-            ? 'ROLLED BACK ON-CHAIN (KavachGuardTripped): Plain simulation passed, but guard_end reverted the 1-lamport transfer atomically.'
+            ? 'ROLLED BACK ON-CHAIN (HydraGuardTripped): Plain simulation passed, but guard_end reverted the 1-lamport transfer atomically.'
             : 'Transaction failed on devnet. Inspect the Explorer receipt.'
         );
       }
@@ -386,7 +388,7 @@ export default function GuardTrial() {
         <p>
           Simulates a 1-lamport transfer (passes devnet simulation), then executes it inside{' '}
           <code>guard_begin(0)</code> + <code>guard_end()</code>. On-chain enforcement trips{' '}
-          <code>KavachGuardTripped</code> and reverts the transfer atomically.
+          <code>HydraGuardTripped</code> and reverts the transfer atomically.
         </p>
         <label>
           Guardian wallet address (pre-filled devnet guardian)

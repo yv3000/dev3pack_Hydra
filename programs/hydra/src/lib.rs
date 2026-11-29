@@ -7,7 +7,7 @@ use spl_token::state::Account as TokenState;
 declare_id!("FuFpX7v7CzpKYrooK4rzbQ5dHd4BidMLbDQWAAoQBxMm");
 
 #[program]
-pub mod kavach {
+pub mod hydra {
     use super::*;
     pub fn init_shield(ctx: Context<InitShield>, guardian: Pubkey, max_out: u64, timelock_secs:i64) -> Result<()> {
         require!(guardian != ctx.accounts.owner.key() && guardian != Pubkey::default(), GuardError::Guardian);
@@ -46,10 +46,10 @@ pub mod kavach {
         for (entry,info) in shield.entries.iter().zip(ctx.remaining_accounts) {
             require_keys_eq!(entry.key,info.key(),GuardError::Accounts);
             let token = protected_token(info,shield.owner)?;
-            require!(token.delegate.is_none() && entry.before.saturating_sub(token.amount)<=entry.max_out,GuardError::KavachGuardTripped);
+            require!(token.delegate.is_none() && entry.before.saturating_sub(token.amount)<=entry.max_out,GuardError::HydraGuardTripped);
         }
         require!(ctx.accounts.owner.owner == &anchor_lang::system_program::ID &&
-            shield.before.saturating_sub(ctx.accounts.owner.lamports()) <= shield.limit, GuardError::KavachGuardTripped);
+            shield.before.saturating_sub(ctx.accounts.owner.lamports()) <= shield.limit, GuardError::HydraGuardTripped);
         shield.active = false;
         shield.entries.clear();
         Ok(())
@@ -104,9 +104,9 @@ pub mod kavach {
 pub struct SweepExecuted { pub owner: Pubkey, pub amount: u64 }
 
 fn protected_token(info: &AccountInfo, owner:Pubkey) -> Result<TokenState> {
-    require_keys_eq!(*info.owner,spl_token::ID,GuardError::KavachGuardTripped);
-    let token = TokenState::unpack(&info.try_borrow_data()?).map_err(|_|error!(GuardError::KavachGuardTripped))?;
-    require_keys_eq!(token.owner,owner,GuardError::KavachGuardTripped);
+    require_keys_eq!(*info.owner,spl_token::ID,GuardError::HydraGuardTripped);
+    let token = TokenState::unpack(&info.try_borrow_data()?).map_err(|_|error!(GuardError::HydraGuardTripped))?;
+    require_keys_eq!(token.owner,owner,GuardError::HydraGuardTripped);
     Ok(token)
 }
 
@@ -218,5 +218,5 @@ pub enum GuardError {
     #[msg("Matching guard_end is missing")]
     GuardEndMissing,
     #[msg("Wallet ownership or SOL outflow exceeds the guard policy")]
-    KavachGuardTripped,
+    HydraGuardTripped,
 }

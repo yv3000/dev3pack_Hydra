@@ -1,5 +1,5 @@
 import {PublicKey} from '@solana/web3.js';
-import {markReportedAddress} from '@kavach/engine/solana';
+import {markReportedAddress} from '@hydra/engine/solana';
 
 export const runtime = 'nodejs';
 

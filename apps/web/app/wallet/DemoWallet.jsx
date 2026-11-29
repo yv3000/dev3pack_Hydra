@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import {PublicKey, SystemProgram, Transaction} from '@solana/web3.js';
-import {DEFAULT_GUARDIAN, DEFAULT_VICTIM, explorerUrl} from '../../lib/kavach.mjs';
+import {DEFAULT_GUARDIAN, DEFAULT_VICTIM, explorerUrl} from '../../lib/hydra.mjs';
 
 const DEMO_ATTACKER = new PublicKey('BPFLoaderUpgradeab1e11111111111111111111111');
 
@@ -69,7 +69,7 @@ export default function DemoWallet() {
       return;
     }
     setLog(
-      `[SIMULATED · TESTING ONLY] Plain transfer passed simulation, then guard_end tripped KavachGuardTripped (0-lamport limit). Balance stays ${solBalance.toFixed(4)} SOL.`
+      `[SIMULATED · TESTING ONLY] Plain transfer passed simulation, then guard_end tripped HydraGuardTripped (0-lamport limit). Balance stays ${solBalance.toFixed(4)} SOL.`
     );
   }
 

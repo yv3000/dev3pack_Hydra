@@ -1,6 +1,6 @@
 import {PublicKey} from '@solana/web3.js';
-import {scanTransaction} from '@kavach/engine/solana';
-import {explainVerdict} from '@kavach/engine/explain';
+import {scanTransaction} from '@hydra/engine/solana';
+import {explainVerdict} from '@hydra/engine/explain';
 
 export const runtime = 'nodejs';
 
