@@ -1,1 +1,1 @@
-{"name":"kavach","private":true,"scripts":{"dev":"pnpm --filter @kavach/web dev","build":"pnpm --filter @kavach/web build","test":"node --test services/engine/src/*.test.mjs"}}
+{"name":"kavach","private":true,"scripts":{"dev":"pnpm --filter @kavach/web dev","build":"pnpm --filter @kavach/web build","test":"node --test services/engine/src"}}

@@ -43,6 +43,7 @@ function derivePdas(owner) {
 
 export default function GuardTrial() {
   const [walletAddr, setWalletAddr] = useState('');
+  const [demoMode, setDemoMode] = useState(false);
   const [guardian, setGuardian] = useState(DEFAULT_GUARDIAN);
   const [walletStatus, setWalletStatus] = useState('');
 
@@ -135,6 +136,10 @@ export default function GuardTrial() {
 
   // (b) Create shield + Guarded transfer rollback
   async function createShield() {
+    if (demoMode) {
+      setShieldStatus('[TESTING ONLY · SIMULATED] Demo Shield active for ' + DEFAULT_VICTIM.slice(0, 10) + '…');
+      return;
+    }
     setGuardBusy(true);
     setShieldStatus('Checking Shield PDA on devnet…');
     try {
@@ -172,6 +177,13 @@ export default function GuardTrial() {
   }
 
   async function runGuardedRollback() {
+    if (demoMode) {
+      setGuardSig('');
+      setGuardStatus(
+        '[TESTING ONLY · SIMULATED] Plain 1-lamport simulation PASSED, then guard_end tripped KavachGuardTripped and rolled back atomically.'
+      );
+      return;
+    }
     setGuardBusy(true);
     setGuardSig('');
     setGuardStatus('Running pre-flight simulation of 1-lamport transfer…');
@@ -218,6 +230,14 @@ export default function GuardTrial() {
 
   // (c) PANIC emergency sweep to Safe Vault PDA
   async function runPanicSweep() {
+    if (demoMode) {
+      setPanicSig('');
+      setVaultBalance(4.499 * LAMPORTS_PER_SOL);
+      setPanicStatus(
+        '[TESTING ONLY · SIMULATED] SHIELD FROZEN & 4.4990 SOL SWEPT TO SAFE VAULT PDA (testing simulation).'
+      );
+      return;
+    }
     setPanicBusy(true);
     setPanicSig('');
     setPanicStatus('Preparing PANIC emergency sweep to Safe Vault PDA…');
@@ -257,9 +277,31 @@ export default function GuardTrial() {
     <>
       <section>
         <h2>Wallet &amp; Devnet PDAs</h2>
-        <button type="button" onClick={() => connectWallet().catch(() => {})}>
-          {walletAddr ? 'Reconnect Phantom / Solflare' : 'Connect Phantom / Solflare (Devnet)'}
-        </button>
+        <div className="row">
+          <button type="button" onClick={() => { setDemoMode(false); connectWallet().catch(() => {}); }}>
+            {walletAddr ? 'Reconnect Phantom / Solflare' : 'Connect Phantom / Solflare (Devnet)'}
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => {
+              setDemoMode(!demoMode);
+              setWalletStatus(!demoMode ? 'Demo Testing Wallet enabled (Testing Purpose Only — No Phantom needed).' : '');
+            }}
+          >
+            {demoMode ? 'Exit Demo Testing Mode' : 'Use Fake Testing Wallet (No Phantom)'}
+          </button>
+          <a className="action secondary" href="/wallet">
+            Open Full Testing Wallet
+          </a>
+        </div>
+        {demoMode && (
+          <div className="explain-box" style={{borderLeftColor: '#ffb4a2'}}>
+            <span className="badge crit">TESTING PURPOSE ONLY</span>
+            Simulated Fake Wallet active for on-chain steps (b) and (c). Step (a) still runs live via{' '}
+            <code>/api/scan</code>.
+          </div>
+        )}
         {walletStatus && <p role="status">{walletStatus}</p>}
         <p className="mono">
           Active Wallet ({walletAddr ? 'connected' : 'demo victim'}):{' '}

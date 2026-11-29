@@ -208,37 +208,49 @@ test('flags R8 Supabase report, R9 foreign durable nonce, and R10 freeReward via
     SystemProgram.transfer({fromPubkey: signer.publicKey, toPubkey: foreignAuth, lamports: 1000})
   );
 
+  const prevEnv = {
+    SUPABASE_URL: process.env.SUPABASE_URL,
+    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    FIRECRAWL_API_KEY: process.env.FIRECRAWL_API_KEY
+  };
   process.env.SUPABASE_URL = 'https://example.supabase.co';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-key';
   process.env.FIRECRAWL_API_KEY = 'fc-key';
 
-  const deps = mockDeps({
-    preMap: {
-      [signer.publicKey.toBase58()]: {lamports: 1_000_000_000, owner: SystemProgram.programId, data: Buffer.alloc(0)}
-    },
-    postMap: {
-      [signer.publicKey.toBase58()]: {lamports: 999_999_000, data: ['', 'base64']}
-    },
-    fetchImpl: async (url) => {
-      if (String(url).includes('/rest/v1/reports')) {
-        return {ok: true, async json() { return [{address: foreignAuth.toBase58()}]; }};
+  try {
+    const deps = mockDeps({
+      preMap: {
+        [signer.publicKey.toBase58()]: {lamports: 1_000_000_000, owner: SystemProgram.programId, data: Buffer.alloc(0)}
+      },
+      postMap: {
+        [signer.publicKey.toBase58()]: {lamports: 999_999_000, data: ['', 'base64']}
+      },
+      fetchImpl: async (url) => {
+        if (String(url).includes('/rest/v1/reports')) {
+          return {ok: true, async json() { return [{address: foreignAuth.toBase58()}]; }};
+        }
+        if (String(url).includes('firecrawl.dev')) {
+          return {ok: true, async json() { return {data: {markdown: 'Claim your FREE airdrop reward now!'}}; }};
+        }
+        if (String(url).includes('phantom/blocklist')) {
+          return {ok: true, async text() { return '- url: evil-claim.example\n'; }};
+        }
+        return {ok: false};
       }
-      if (String(url).includes('firecrawl.dev')) {
-        return {ok: true, async json() { return {data: {markdown: 'Claim your FREE airdrop reward now!'}}; }};
-      }
-      if (String(url).includes('phantom/blocklist')) {
-        return {ok: true, async text() { return '- url: evil-claim.example\n'; }};
-      }
-      return {ok: false};
-    }
-  });
+    });
 
-  const res = await scanTransaction(b64, {url: 'https://evil-claim.example/airdrop'}, deps);
-  const ids = res.hits.map((h) => h.id);
-  assert(ids.includes('R8'));
-  assert(ids.includes('R9'));
-  assert(ids.includes('R10'));
-  assert.equal(res.blocklistMatch, true);
+    const res = await scanTransaction(b64, {url: 'https://evil-claim.example/airdrop'}, deps);
+    const ids = res.hits.map((h) => h.id);
+    assert(ids.includes('R8'));
+    assert(ids.includes('R9'));
+    assert(ids.includes('R10'));
+    assert.equal(res.blocklistMatch, true);
+  } finally {
+    for (const [k, v] of Object.entries(prevEnv)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
 });
 
 test('parsePhantomBlocklist extracts domains cleanly', () => {

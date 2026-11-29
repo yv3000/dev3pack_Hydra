@@ -31,6 +31,8 @@ export default function Layout({children}) {
             </a>
             <nav>
               <a href="/evil">3-Layer Demo</a>
+              <a href="/wallet">Demo Wallet</a>
+              <a href="/sus">Sus Site</a>
               <a href="/safe-sign">Safe Sign</a>
               <a href="/vault">Guardian Vault</a>
               <a href="/registry">Registry</a>
